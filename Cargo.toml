@@ -32,6 +32,9 @@ serde_json = "^1.0"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(browser)'] }
+
 [workspace]
 members = ["examples/nodejs-example"]
 resolver = "2"

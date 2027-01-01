@@ -1,7 +1,8 @@
-use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};
+#[cfg(any(feature = "serde", feature = "tokio-test-util"))]
+use wasm_bindgen_test::wasm_bindgen_test;
 
 #[cfg(browser)]
-wasm_bindgen_test_configure!(run_in_browser);
+wasm_bindgen_test::wasm_bindgen_test_configure!(run_in_browser);
 
 #[cfg(feature = "serde")]
 #[wasm_bindgen_test]
